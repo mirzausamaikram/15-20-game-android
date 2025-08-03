@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout file for the Game screen (15,20 Game) -->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@color/lightBlue"
+    android:padding="8dp">
+
+    <!-- Shows game result message or current status (like 'Your Turn') -->
+    <TextView
+        android:id="@+id/tvResult"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choose your hands..."
+        android:textSize="16sp"
+        android:textColor="#FF9800"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- Label for the player's hands -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Your Hands"
+        android:textSize="14sp"
+        android:textColor="#0288D1"
+        android:layout_marginBottom="6dp"/>
+
+    <!-- Player palm buttons (default visible) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="8dp">
+
+        <ImageButton
+            android:id="@+id/btnLeftPalm"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/left_palm"
+            android:background="@color/cardBackground"
+            android:layout_margin="3dp"
+            android:clickable="true"
+            android:visibility="visible"/>
+
+        <ImageButton
+            android:id="@+id/btnRightPalm"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/right_palm"
+            android:background="@color/cardBackground"
+            android:layout_margin="3dp"
+            android:clickable="true"
+            android:visibility="visible"/>
+    </LinearLayout>
+
+    <!-- Player fist buttons (default hidden) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <ImageButton
+            android:id="@+id/btnLeftFist"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/left_fist"
+            android:background="@color/cardBackground"
+            android:layout_margin="3dp"
+            android:clickable="true"
+            android:visibility="gone"/>
+
+        <ImageButton
+            android:id="@+id/btnRightFist"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/right_fist"
+            android:background="@color/cardBackground"
+            android:layout_margin="3dp"
+            android:clickable="true"
+            android:visibility="gone"/>
+    </LinearLayout>
+
+    <!-- Label for opponent’s hand section -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Opponent's Hands"
+        android:textSize="14sp"
+        android:textColor="#0288D1"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="6dp"/>
+
+    <!-- Opponent palm buttons (shown when JSON returns 5) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="8dp">
+
+        <ImageButton
+            android:id="@+id/btnServerLeftPalm"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/left_palm"
+            android:background="@color/cardBackground"
+            android:layout_margin="3dp"
+            android:clickable="false"
+            android:visibility="gone"/>
+
+        <ImageButton
+            android:id="@+id/btnServerRightPalm"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/right_palm"
+            android:background="@color/cardBackground"
+            android:layout_margin="3dp"
+            android:clickable="false"
+            android:visibility="gone"/>
+    </LinearLayout>
+
+    <!-- Opponent fist buttons (shown when JSON returns 0) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <ImageButton
+            android:id="@+id/btnServerLeftFist"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/left_fist"
+            android:background="@color/cardBackground"
+            android:layout_margin="3dp"
+            android:clickable="false"
+            android:visibility="gone"/>
+
+        <ImageButton
+            android:id="@+id/btnServerRightFist"
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:src="@drawable/right_fist"
+            android:background="@color/cardBackground"
+            android:layout_margin="3dp"
+            android:clickable="false"
+            android:visibility="gone"/>
+    </LinearLayout>
+
+    <!-- Displays opponent hand total as text -->
+    <TextView
+        android:id="@+id/tvServerHands"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="14sp"
+        android:textColor="#0288D1"
+        android:layout_marginTop="8dp"
+        android:visibility="gone" />
+
+    <!-- Spinner for guessing the total hand sum -->
+    <Spinner
+        android:id="@+id/spinnerGuess"
+        android:layout_width="140dp"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_marginTop="8dp"/>
+
+    <!-- GUESS button (opens spinner) -->
+    <Button
+        android:id="@+id/btnGuess"
+        android:layout_width="140dp"
+        android:layout_height="wrap_content"
+        android:text="GUESS"
+        android:textSize="14sp"
+        android:backgroundTint="@color/primary"
+        android:textColor="@color/white"
+        android:layout_marginTop="6dp" />
+
+    <!-- PLAY button (after choosing hands and guess) -->
+    <Button
+        android:id="@+id/btnPlay"
+        android:layout_width="140dp"
+        android:layout_height="wrap_content"
+        android:text="PLAY"
+        android:textSize="14sp"
+        android:backgroundTint="#2196F3"
+        android:textColor="#FFFFFF"
+        android:layout_marginTop="6dp"
+        android:visibility="gone" />
+
+    <!-- CONTINUE button (shown after 1 round) -->
+    <Button
+        android:id="@+id/btnContinue"
+        android:layout_width="140dp"
+        android:layout_height="wrap_content"
+        android:text="CONTINUE"
+        android:textSize="14sp"
+        android:backgroundTint="@color/secondary"
+        android:textColor="@color/white"
+        android:layout_marginTop="6dp"
+        android:visibility="gone" />
+
+    <!-- FINISH button (shows at end of game) -->
+    <Button
+        android:id="@+id/btnFinish"
+        android:layout_width="140dp"
+        android:layout_height="wrap_content"
+        android:text="FINISH"
+        android:textSize="14sp"
+        android:backgroundTint="@color/error"
+        android:textColor="@color/white"
+        android:layout_marginTop="6dp"
+        android:visibility="gone" />
+
+    <!-- Happy face shown on win/guess correct -->
+    <ImageView
+        android:id="@+id/ivSmiley"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:src="@drawable/smiley"
+        android:visibility="gone"
+        android:layout_marginTop="8dp" />
+
+    <!-- BACK button to return to previous screen -->
+    <Button
+        android:id="@+id/btnBackGame"
+        android:layout_width="140dp"
+        android:layout_height="wrap_content"
+        android:text="BACK"
+        android:textSize="14sp"
+        android:backgroundTint="@color/darkBlue"
+        android:textColor="@color/white"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>

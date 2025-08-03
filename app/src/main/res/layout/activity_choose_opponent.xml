@@ -1,0 +1,37 @@
+<!-- Layout for selecting an opponent before starting the game -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@color/white"
+    android:padding="24dp">
+
+    <!-- Title TextView -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choose Your Opponent"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/darkBlue"
+        android:layout_marginBottom="32dp" />
+
+    <!-- Dropdown list of opponent names -->
+    <Spinner
+        android:id="@+id/spinnerOpponent"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Start game button -->
+    <Button
+        android:id="@+id/btnStartGame"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:text="START GAME"
+        android:textSize="20sp"
+        android:backgroundTint="@color/primary"
+        android:textColor="@color/red" />
+
+</LinearLayout>

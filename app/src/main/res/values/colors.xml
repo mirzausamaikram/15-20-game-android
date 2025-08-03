@@ -1,0 +1,18 @@
+<resources>
+    <color name="background">#212121</color>
+    <color name="cardBackground">#455A64</color>
+    <color name="primary">#76FF03</color> <!-- Bright green for contrast in dark mode -->
+    <color name="secondary">#03A9F4</color> <!-- Light blue for contrast -->
+    <color name="error">#EF5350</color> <!-- Soft red -->
+    <color name="grey">#B0BEC5</color>
+    <color name="textPrimary">#E0E0E0</color> <!-- Light grey for readability -->
+    <color name="white">#B0BEC5</color>
+    <color name="lightCyan">#E0F7FA</color>
+    <color name="darkBlue">#0288D1</color>
+    <color name="lightBlue">#81D4FA</color>
+    <color name="amber">#FFCA28</color>
+    <color name="green">#4CAF50</color>
+    <color name="orange">#FF9800</color>
+    <color name="red">#F44336</color>
+    <color name="lightGrey">#9E9E9E</color>
+</resources>
